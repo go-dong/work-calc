@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://go-dong.github.io/work-calc/sitemap.xml
