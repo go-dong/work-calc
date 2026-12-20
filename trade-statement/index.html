@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>거래명세서 양식 무료 작성 | 인쇄·PDF 저장, 부가세 자동 계산</title>
+<meta name="description" content="공급자·공급받는자와 품목을 넣으면 거래명세서를 바로 만들어 인쇄하거나 PDF로 저장해요. 공급가액·세액·합계와 한글 금액(일금 …원정)을 자동으로 계산해요.">
+<link rel="canonical" href="https://go-dong.github.io/work-calc/trade-statement/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="거래명세서 양식 무료 작성 | 인쇄·PDF 저장, 부가세 자동 계산">
+<meta property="og:description" content="공급자·공급받는자와 품목을 넣으면 거래명세서를 바로 만들어 인쇄하거나 PDF로 저장해요. 공급가액·세액·합계와 한글 금액(일금 …원정)을 자동으로 계산해요.">
+<meta property="og:url" content="https://go-dong.github.io/work-calc/trade-statement/">
+<style>
+  :root { --blue: #3182f6; --ink: #191f28; --sub: #6b7684; --line: #e5e8eb; --bg: #f2f4f6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: #fff; padding: 20px 20px 0; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  header p { margin: 0 0 14px; color: var(--sub); font-size: 14px; }
+  nav { display: flex; overflow-x: auto; }
+  nav button { flex: 1 0 auto; padding: 12px 4px; border: 0; background: none; font-size: 14px; color: var(--sub); border-bottom: 2px solid transparent; }
+  nav button[aria-selected="true"] { color: var(--ink); font-weight: 700; border-color: var(--ink); }
+  section { display: none; padding: 16px; }
+  section.on { display: block; }
+  .card { background: #fff; border-radius: 16px; padding: 18px; margin-bottom: 12px; }
+  label { display: block; font-size: 14px; color: var(--sub); margin: 12px 0 6px; }
+  label:first-child { margin-top: 0; }
+  input[type=number], input[type=date], select { width: 100%; font-size: 17px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  .check { display: flex; align-items: center; gap: 8px; color: var(--ink); }
+  .go { width: 100%; margin-top: 16px; padding: 15px; font-size: 17px; font-weight: 700; color: #fff; background: var(--blue); border: 0; border-radius: 12px; }
+  .out { font-size: 15px; line-height: 1.6; word-break: keep-all; }
+  .out b.big { display: block; font-size: 26px; margin: 2px 0 6px; }
+  .err { color: #e42939; }
+  .note { font-size: 13px; color: var(--sub); line-height: 1.6; margin: 8px 4px 0; }
+  details { margin: 0 20px 24px; font-size: 13px; color: var(--sub); }
+  .share { margin: 0 16px 20px; text-align: center; font-size: 13px; color: var(--sub); }
+  .share button { width: 100%; padding: 13px; font-size: 15px; font-weight: 600; color: var(--blue); background: #fff; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 6px; }
+  .home-hint { display: block; margin-top: 10px; line-height: 1.5; word-break: keep-all; }
+  body { max-width: 560px; margin: 0 auto; }
+  header { padding-bottom: 16px; }
+  a { color: var(--blue); }
+  .links { list-style: none; padding: 0; margin: 0; }
+  .links a { display: block; padding: 14px 2px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 15px; }
+  .links li:last-child a { border-bottom: 0; }
+  .links small { display: block; color: var(--sub); font-size: 13px; margin-top: 2px; }
+  .toss { text-align: center; font-size: 14px; color: var(--sub); line-height: 1.6; }
+  .toss a { display: block; margin-top: 10px; padding: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--line); border-radius: 12px; }
+  h2 { font-size: 16px; margin: 0 0 6px; }
+  footer { font-size: 12px; color: var(--sub); line-height: 1.6; padding: 0 20px 32px; }
+  input[type=text] { width: 100%; font-size: 17px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+  .lines { width: 100%; border-collapse: collapse; font-size: 13px; color: var(--sub); }
+  .lines th { font-weight: 400; text-align: left; padding: 0 2px 4px; }
+  .lines input { width: 100%; font-size: 15px; padding: 9px 6px; border: 1px solid var(--line); border-radius: 8px; }
+  .lines td { padding: 2px; }
+  .sub { width: 100%; margin-top: 8px; padding: 11px; font-size: 15px; color: var(--blue); background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>거래명세서 만들기</h1>
+  <p>칸을 채우고 문서 만들기를 누르면 바로 인쇄하거나 PDF로 저장할 수 있어요. 회원가입 없이 무료예요.</p>
+</header>
+<section class="on"><form class="card" id="doc-form">
+<label for="type">문서 종류</label><select id="type" name="type"><option selected>거래명세서</option><option>견적서</option><option>영수증</option></select>
+<label for="date">날짜</label><input id="date" name="date" type="date">
+<label for="no">문서번호 (비우면 날짜-001)</label><input id="no" name="no" type="text" >
+<h2 style="margin-top:22px">공급자 (내 사업자)</h2>
+<label for="s-name">상호</label><input id="s-name" name="s-name" type="text" ><label for="s-ceo">대표자</label><input id="s-ceo" name="s-ceo" type="text" ><label for="s-bizno">사업자등록번호</label><input id="s-bizno" name="s-bizno" type="text" inputmode="numeric" placeholder="000-00-00000"><label for="s-addr">주소</label><input id="s-addr" name="s-addr" type="text" ><label for="s-tel">연락처</label><input id="s-tel" name="s-tel" type="text" >
+<h2 style="margin-top:22px">공급받는자 (거래처)</h2>
+<label for="b-name">상호</label><input id="b-name" name="b-name" type="text" ><label for="b-bizno">사업자등록번호 (선택)</label><input id="b-bizno" name="b-bizno" type="text" inputmode="numeric"><label for="b-contact">연락처 또는 이메일 (선택)</label><input id="b-contact" name="b-contact" type="text" >
+<h2 style="margin-top:22px">품목</h2>
+<table class="lines"><thead><tr><th>품목</th><th>규격</th><th>수량</th><th>단가(원)</th></tr></thead><tbody id="lines"><tr><td><input aria-label="품목"></td><td><input aria-label="규격"></td><td><input aria-label="수량" inputmode="numeric" style="width:56px"></td><td><input aria-label="단가(원)" inputmode="numeric"></td></tr><tr><td><input aria-label="품목"></td><td><input aria-label="규격"></td><td><input aria-label="수량" inputmode="numeric" style="width:56px"></td><td><input aria-label="단가(원)" inputmode="numeric"></td></tr><tr><td><input aria-label="품목"></td><td><input aria-label="규격"></td><td><input aria-label="수량" inputmode="numeric" style="width:56px"></td><td><input aria-label="단가(원)" inputmode="numeric"></td></tr></tbody></table>
+<button type="button" class="sub" id="add-line">줄 추가</button>
+<label for="vat">부가세</label><select id="vat" name="vat"><option value="별도">별도 (단가에 부가세 없음)</option><option value="포함">포함 (단가에 부가세 포함)</option><option value="면세">면세</option></select>
+<label for="note">비고 (선택)</label><input id="note" name="note" type="text" >
+<button class="go">문서 만들기</button>
+</form>
+<div class="card" id="doc-out" hidden aria-live="polite"><p class="err" style="white-space:pre-line;margin:0"></p><div class="ready" hidden>
+<iframe id="doc-preview" title="문서 미리보기" style="width:100%;height:560px;border:1px solid var(--line);border-radius:10px;background:#fff"></iframe>
+<button type="button" class="go" id="doc-print">인쇄 · PDF로 저장</button>
+<p class="note">인쇄 창에서 대상(프린터)을 'PDF로 저장'으로 바꾸면 파일로 받을 수 있어요.</p></div></div>
+<div class="card"><h2>이렇게 계산해요</h2><p class="note" style="margin:0">부가세 별도: 공급가액 = 수량 × 단가의 합, 세액 = 공급가액의 10%. 부가세 포함: 합계 = 수량 × 단가의 합, 공급가액 = 합계 ÷ 1.1. 원 미만은 버려요. 합계 금액은 '일금 오십삼만구천원정'처럼 한글로도 적어 고쳐 쓰기 어렵게 해요.</p></div>
+<div class="card"><h2>다른 도구</h2><ul class="links"><li><a href="https://go-dong.github.io/work-calc/quote/">견적서 만들기</a></li><li><a href="https://go-dong.github.io/work-calc/">근로 계산기 (퇴직금·실업급여·주휴수당)</a></li></ul></div>
+</section>
+<footer>개인이 만든 무료 도구예요. 입력값은 이 브라우저 안에서만 쓰고 어디에도 보내거나 저장하지 않아요. 사업자등록번호는 번호 형식(검증번호)만 확인하고 실제 등록 여부는 확인하지 않아요. 전자세금계산서가 아니에요.</footer>
+<script type="module" src="https://go-dong.github.io/work-calc/doc.js"></script>
+</body>
+</html>
